@@ -39,21 +39,29 @@ Soal 4 berlaku untuk semua: setiap orang merapikan dan memberi komentar pada bag
 - `tampilkanSemuaLagu()`: tampilkan nomor dan `tampilkanInfo()` tiap lagu; tangani playlist kosong.
 - Baris Traversal pada tabel kompleksitas.
 
+**Dependensi:** tidak ada.
+
 ### Ericedward Damanik
 
 - `tambahLagu()`: cek playlist penuh, minta judul, artis, durasi, simpan di `playlist[jumlahLagu]`, lalu tampilkan daftar lagu.
 - `hapusLagu()`: cari berdasarkan judul, geser elemen setelahnya ke kiri, kosongkan slot terakhir, kurangi `jumlahLagu`; tangani judul yang tidak ditemukan.
 - Baris Insertion pada tabel kompleksitas.
 
+**Dependensi:** Deryl, karena `tambahLagu()` menampilkan daftar lagu lewat `tampilkanSemuaLagu()`.
+
 ### Reva Berliani Nisa
 
 - `urutkanLaguBerdasarkanDurasi()`: pilih Bubble Sort atau Selection Sort, urutkan ascending, tampilkan sebelum dan sesudah.
 - Penjelasan singkat mengapa algoritma tersebut O(n²).
 
+**Dependensi:** Deryl, karena hasil sebelum dan sesudah pengurutan ditampilkan lewat `tampilkanSemuaLagu()`.
+
 ### Adinda Maria Viorina Patta
 
 - `cariLagu()`: minta judul, lakukan linear search, tampilkan lagu jika ditemukan atau pesan jika tidak.
 - Baris Searching dan Deletion pada tabel kompleksitas. Deletion = mencari judul (linear search) lalu menggeser elemen, jadi tidak perlu menunggu kode Ericedward.
+
+**Dependensi:** tidak ada.
 
 ## Lanjutan dari Team Assignment 1
 
@@ -70,21 +78,6 @@ Logika TK1 berikut bisa diadaptasi (di TK2 array dan `jumlahLagu` sudah menjadi 
 | Deletion | Belum ada, dibuat baru | Ericedward |
 | Sorting | Belum ada, dibuat baru | Reva |
 
-Catatan: TK1 membaca angka dengan `nextInt()`/`nextDouble()`. Di TK2 gunakan `nextLine()` seperti aturan di bawah.
-
-## Supaya Tidak Saling Menunggu
-
-Kerangka `PlaylistArray.java` sudah berisi class `Lagu`, array, tiga lagu contoh dari TK1, dan method kosong. Semua orang bisa langsung mulai.
-
-- Isi **hanya** method milikmu. Jangan ubah nama method, `playlist`, `jumlahLagu`, atau `input`.
-- Baca input hanya dengan `input.nextLine()` (angka: `Double.parseDouble(...)`) supaya tidak bentrok antar method.
-- Data valid ada di indeks `0` sampai `jumlahLagu - 1`.
-- Untuk menguji sebelum menu selesai, panggil method-mu sementara dari `main`, lalu hapus lagi sebelum commit. Contoh: `new PlaylistArray().cariLagu();`
-
-Satu-satunya ketergantungan: Insertion (Ericedward) dan Sorting (Reva) menampilkan daftar lagu lewat `tampilkanSemuaLagu()`. Panggil saja method itu; isinya dikerjakan Deryl, dengan prioritas paling awal.
-
-Jika muncul ketergantungan lain, prioritas pengerjaan: **Deryl > Ericedward > Reva > Adinda**.
-
 ## Tabel Kompleksitas
 
 | Operasi | Kompleksitas | Penjelasan | Diisi oleh |
@@ -95,3 +88,7 @@ Jika muncul ketergantungan lain, prioritas pengerjaan: **Deryl > Ericedward > Re
 | Deletion | | | Adinda |
 
 **Sorting O(n²)** (diisi Reva):
+
+## Catatan
+
+- Baca input hanya dengan `input.nextLine()` (angka: `Double.parseDouble(...)`). Jika dicampur dengan `nextInt()` atau `nextDouble()`, program bisa melewati pertanyaan berikutnya.

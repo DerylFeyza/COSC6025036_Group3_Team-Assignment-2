@@ -1,7 +1,5 @@
 // Mata Kuliah : COSC6025036 - Data Structures and Algorithm Analysis
 // Tugas       : Team Assignment 2
-// Program     : sistem manajemen playlist musik dengan array
-// Kelas       : TEHA
 
 // Group 3:
 // 1. Muhammad Deryl Feyza        - 2902869771
@@ -65,9 +63,9 @@ class Lagu {
 }
 
 public class PlaylistArray {
-    private static final int KAPASITAS = 10;
+    private static final int KAPASITAS = 10; 
 
-    private Lagu[] playlist = new Lagu[KAPASITAS]; // array statis
+    private Lagu[] playlist = new Lagu[KAPASITAS]; // array statis dengan nilai KAPASITAS 10
     private int jumlahLagu = 0;                    // data terisi di indeks 0 sampai jumlahLagu - 1
     private Scanner input = new Scanner(System.in); // baca input dengan input.nextLine()
 
@@ -78,8 +76,18 @@ public class PlaylistArray {
         playlist[jumlahLagu++] = new Lagu("Semua Aku Dirayakan", "Nadin Amizah", 5.11);
     }
 
-    // TODO (Deryl): Traversal
+    // Method untuk menampilkan semua lagu dengan cara perulangan memanggil method tampilkanInfo sesuai dengan jumlah elemen dalam array playlist yang disimpan di variable jumlah
     public void tampilkanSemuaLagu() {
+        // Validasi menampilkan informasi "Playlist Kosong" jika jumlahLagu = 0
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
+
+        for (int i = 0; i < jumlahLagu; i++) {
+            System.out.print((i + 1) + ". ");
+            playlist[i].tampilkanInfo();
+        }
     }
 
     // TODO (Ericedward): Insertion
@@ -98,7 +106,46 @@ public class PlaylistArray {
     public void urutkanLaguBerdasarkanDurasi() {
     }
 
-    // TODO (Deryl): menu interaktif
+    // Perulangan do while yang terus berulang selama user tidak memilih opsi keluar dan switch case untuk pemilihanmenu yang interaktif
     public static void main(String[] args) {
+        PlaylistArray app = new PlaylistArray();
+        String pilihan;
+
+        do {
+            System.out.println();
+            System.out.println("=== MENU PLAYLIST MUSIK ===");
+            System.out.println("1. Tampilkan semua lagu");
+            System.out.println("2. Tambah lagu baru");
+            System.out.println("3. Hapus lagu berdasarkan judul");
+            System.out.println("4. Cari lagu berdasarkan judul");
+            System.out.println("5. Urutkan berdasarkan durasi");
+            System.out.println("6. Keluar");
+            System.out.print("Pilih menu: ");
+            pilihan = app.input.nextLine().trim();
+
+            switch (pilihan) {
+                case "1":
+                    System.out.println("Daftar lagu saat ini:");
+                    app.tampilkanSemuaLagu();
+                    break;
+                case "2":
+                    app.tambahLagu();
+                    break;
+                case "3":
+                    app.hapusLagu();
+                    break;
+                case "4":
+                    app.cariLagu();
+                    break;
+                case "5":
+                    app.urutkanLaguBerdasarkanDurasi();
+                    break;
+                case "6":
+                    System.out.println("Terima kasih, program selesai.");
+                    break;
+                default:
+                    System.out.println("Pilihan tidak valid. Masukkan angka 1-6.");
+            }
+        } while (!pilihan.equals("6"));
     }
 }

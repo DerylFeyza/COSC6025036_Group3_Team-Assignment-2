@@ -90,12 +90,86 @@ public class PlaylistArray {
         }
     }
 
-    // TODO (Ericedward): Insertion
+    // Ericedward: Insertion
+    // Method untuk menambah lagu baru ke posisi akhir array playlist
     public void tambahLagu() {
+        if (jumlahLagu >= KAPASITAS) {
+            System.out.println("Playlist sudah penuh (maksimal " + KAPASITAS + " lagu).");
+            return;
+        }
+
+        System.out.print("Masukkan judul lagu : ");
+        String judul = input.nextLine().trim();
+        if (judul.isEmpty()) {
+            System.out.println("Judul lagu tidak boleh kosong.");
+            return;
+        }
+
+        System.out.print("Masukkan artis      : ");
+        String artis = input.nextLine().trim();
+        if (artis.isEmpty()) {
+            System.out.println("Nama artis tidak boleh kosong.");
+            return;
+        }
+
+        System.out.print("Masukkan durasi (menit): ");
+        double durasi;
+        try {
+            durasi = Double.parseDouble(input.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Durasi harus berupa angka.");
+            return;
+        }
+
+        if (durasi <= 0) {
+            System.out.println("Durasi harus lebih dari 0.");
+            return;
+        }
+
+        playlist[jumlahLagu] = new Lagu(judul, artis, durasi);
+        jumlahLagu++;
+
+        System.out.println("Lagu berhasil ditambahkan!");
+        System.out.println();
+        System.out.println("Daftar lagu saat ini:");
+        tampilkanSemuaLagu();
     }
 
-    // TODO (Ericedward): Deletion
+    // Ericedward: Deletion
+    // Method untuk menghapus lagu berdasarkan judul dan menggeser elemen setelahnya ke kiri
     public void hapusLagu() {
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
+
+        System.out.print("Masukkan judul lagu yang ingin dihapus: ");
+        String judulCari = input.nextLine().trim();
+
+        int indeksHapus = -1;
+        for (int i = 0; i < jumlahLagu; i++) {
+            if (playlist[i].getJudul().equalsIgnoreCase(judulCari)) {
+                indeksHapus = i;
+                break;
+            }
+        }
+
+        if (indeksHapus == -1) {
+            System.out.println("Lagu dengan judul \"" + judulCari + "\" tidak ditemukan.");
+            return;
+        }
+
+        String judulTerhapus = playlist[indeksHapus].getJudul();
+
+        // Geser elemen setelah indeks yang dihapus ke kiri agar data tetap rapat
+        for (int i = indeksHapus; i < jumlahLagu - 1; i++) {
+            playlist[i] = playlist[i + 1];
+        }
+
+        playlist[jumlahLagu - 1] = null;
+        jumlahLagu--;
+
+        System.out.println("Lagu \"" + judulTerhapus + "\" berhasil dihapus.");
     }
 
     // TODO (Adinda): Searching (linear search)

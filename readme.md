@@ -84,7 +84,7 @@ Logika TK1 berikut bisa diadaptasi (di TK2 array dan `jumlahLagu` sudah menjadi 
 | - | - | - | - |
 | Traversal | | | Deryl |
 | Searching | | | Adinda |
-| Insertion | | | Ericedward |
+| Insertion | `O(1)` | Lagu baru langsung ditambahkan ke indeks akhir yang kosong (`playlist[jumlahLagu]`) tanpa menggeser elemen lain, sehingga waktu eksekusinya konstan dan tidak bergantung pada jumlah lagu. | Ericedward |
 | Deletion | | | Adinda |
 
 **Sorting O(n²)** (diisi Reva):

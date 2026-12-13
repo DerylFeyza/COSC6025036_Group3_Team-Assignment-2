@@ -1,16 +1,17 @@
 // Mata Kuliah : COSC6025036 - Data Structures and Algorithm Analysis
 // Tugas       : Team Assignment 2
+// Kelas       : TEHA
 
 // Group 3:
 // 1. Muhammad Deryl Feyza        - 2902869771
 // 2. Adinda Maria Viorina Patta  - 2902863175
 // 3. Reva Berliani Nisa          - 2902839573
 // 4. Ericedward Damanik          - 3002975670
-
 import java.util.Scanner;
 
 // Class Lagu merepresentasikan satu objek lagu dalam playlist dengan menerapkan enkapsulasi
 class Lagu {
+
     private String judul;
     private String artis;
     private double durasi;
@@ -22,8 +23,7 @@ class Lagu {
         this.durasi = durasi;
     }
 
-    // Getter dan Setter (Enkapsulasi) 
-
+    // Getter dan Setter (Enkapsulasi)
     // Mengembalikan judul lagu
     public String getJudul() {
         return judul;
@@ -63,7 +63,8 @@ class Lagu {
 }
 
 public class PlaylistArray {
-    private static final int KAPASITAS = 10; 
+
+    private static final int KAPASITAS = 10;
 
     private Lagu[] playlist = new Lagu[KAPASITAS]; // array statis dengan nilai KAPASITAS 10
     private int jumlahLagu = 0;                    // data terisi di indeks 0 sampai jumlahLagu - 1
@@ -71,11 +72,12 @@ public class PlaylistArray {
 
     // Data awal agar setiap operasi bisa langsung diuji
     public PlaylistArray() {
-        playlist[jumlahLagu++] = new Lagu("Cincin", "Hindia", 4.26);
-        playlist[jumlahLagu++] = new Lagu("Nina", ".Feast", 4.38);
-        playlist[jumlahLagu++] = new Lagu("Semua Aku Dirayakan", "Nadin Amizah", 5.11);
+        playlist[jumlahLagu++] = new Lagu("Rayuan Perempuan Gila", "Nadin Amizah", 5.20);
+        playlist[jumlahLagu++] = new Lagu("Rumah Ke Rumah", "Hindia", 4.37);
+        playlist[jumlahLagu++] = new Lagu("Monokrom", "Tulus", 3.34);
     }
 
+    // Deryl: Traversal
     // Method untuk menampilkan semua lagu dengan cara perulangan memanggil method tampilkanInfo sesuai dengan jumlah elemen dalam array playlist yang disimpan di variable jumlah
     public void tampilkanSemuaLagu() {
         // Validasi menampilkan informasi "Playlist Kosong" jika jumlahLagu = 0
@@ -172,10 +174,10 @@ public class PlaylistArray {
         System.out.println("Lagu \"" + judulTerhapus + "\" berhasil dihapus.");
     }
 
-    // TODO (Adinda): Searching (linear search)
-    // Method untuk mencari lagu berdasar judul dengan linear search
+    // Adinda: Searching
+    // Method untuk mencari lagu berdasarkan judul dengan linear search
     public void cariLagu() {
-        if(jumlahLagu == 0){
+        if (jumlahLagu == 0) {
             System.out.println("Playlist masih kosong.");
             return;
         }
@@ -183,60 +185,59 @@ public class PlaylistArray {
         System.out.print("Masukkan judul lagu yang dicari: ");
         String judulCari = input.nextLine().trim();
 
-        //Linear search
+        // Linear search
         int indeksDitemukan = -1;
-        for(int i = 0; i < jumlahLagu; i++){
-            //equalsIgnoreCase digunakan agar pencarian tidak sensitif terhadap huruf kapital
-            if(playlist[i].getJudul().equalsIgnoreCase(judulCari)){
+        for (int i = 0; i < jumlahLagu; i++) {
+            // equalsIgnoreCase digunakan agar pencarian tidak sensitif terhadap huruf kapital
+            if (playlist[i].getJudul().equalsIgnoreCase(judulCari)) {
                 indeksDitemukan = i;
                 break;
             }
         }
 
-        //Jika masih -1, berarti semua elemen sudah dicek dan tidak ada yang cocok
-        if(indeksDitemukan == -1){
+        // Jika masih -1, berarti semua elemen sudah dicek dan tidak ada yang cocok
+        if (indeksDitemukan == -1) {
             System.out.println("Lagu dengan judul \"" + judulCari + "\" tidak ditemukan.");
-        }
-        else{
+        } else {
             System.out.println("Lagu ditemukan pada urutan ke-" + (indeksDitemukan + 1) + ":");
             System.out.print((indeksDitemukan + 1) + ". ");
             playlist[indeksDitemukan].tampilkanInfo();
         }
-
     }
 
-    // TODO (Reva): Sorting berdasarkan durasi (ascending)
+    // Reva: Sorting
+    // Method untuk mengurutkan lagu berdasarkan durasi (ascending) dengan Bubble Sort
     public void urutkanLaguBerdasarkanDurasi() {
 
-    // Mengecek apakah playlist kosong
-    if (jumlahLagu == 0) {
-        System.out.println("Playlist masih kosong.");
-        return;
-    }
+        // Mengecek apakah playlist kosong
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
 
-    // Menampilkan daftar lagu sebelum diurutkan
-    System.out.println("\n=== DAFTAR LAGU SEBELUM DIURUTKAN ===");
-    tampilkanSemuaLagu();
+        // Menampilkan daftar lagu sebelum diurutkan
+        System.out.println("\n=== DAFTAR LAGU SEBELUM DIURUTKAN ===");
+        tampilkanSemuaLagu();
 
-    // Proses pengurutan menggunakan Bubble Sort
-    for (int i = 0; i < jumlahLagu - 1; i++) {
-        for (int j = 0; j < jumlahLagu - i - 1; j++) {
+        // Proses pengurutan menggunakan Bubble Sort
+        for (int i = 0; i < jumlahLagu - 1; i++) {
+            for (int j = 0; j < jumlahLagu - i - 1; j++) {
 
-            if (playlist[j].getDurasi() >
-                playlist[j + 1].getDurasi()) {
+                if (playlist[j].getDurasi()
+                        > playlist[j + 1].getDurasi()) {
 
-                // Menukar posisi lagu
-                Lagu sementara = playlist[j];
-                playlist[j] = playlist[j + 1];
-                playlist[j + 1] = sementara;
+                    // Menukar posisi lagu
+                    Lagu sementara = playlist[j];
+                    playlist[j] = playlist[j + 1];
+                    playlist[j + 1] = sementara;
+                }
             }
         }
-    }
 
-    // Menampilkan daftar lagu setelah diurutkan
-    System.out.println("\n=== DAFTAR LAGU SETELAH DIURUTKAN ===");
-    tampilkanSemuaLagu();
-}
+        // Menampilkan daftar lagu setelah diurutkan
+        System.out.println("\n=== DAFTAR LAGU SETELAH DIURUTKAN ===");
+        tampilkanSemuaLagu();
+    }
 
     // Perulangan do while yang terus berulang selama user tidak memilih opsi keluar dan switch case untuk pemilihanmenu yang interaktif
     public static void main(String[] args) {

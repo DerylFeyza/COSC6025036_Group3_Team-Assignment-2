@@ -23,12 +23,12 @@
 
 ## Pembagian Tugas
 
-| Nama | NIM | Kode (`PlaylistArray.java`) | Penjelasan untuk laporan | Perkiraan bobot |
-| - | - | - | - | :-: |
-| Muhammad Deryl Feyza | `2902869771` | Menu interaktif, Traversal | Kompleksitas Traversal | ±26% |
-| Ericedward Damanik | `3002975670` | Insertion, Deletion | Kompleksitas Insertion | ±26% |
-| Reva Berliani Nisa | `2902839573` | Sorting | Mengapa algoritma sorting O(n²) | ±22% |
-| Adinda Maria Viorina Patta | `2902863175` | Searching | Kompleksitas Searching dan Deletion | ±26% |
+| Nama                       | NIM          | Kode (`PlaylistArray.java`) | Penjelasan untuk laporan            | Perkiraan bobot |
+| -------------------------- | ------------ | --------------------------- | ----------------------------------- | :-------------: |
+| Muhammad Deryl Feyza       | `2902869771` | Menu interaktif, Traversal  | Kompleksitas Traversal              |      ±26%       |
+| Ericedward Damanik         | `3002975670` | Insertion, Deletion         | Kompleksitas Insertion              |      ±26%       |
+| Reva Berliani Nisa         | `2902839573` | Sorting                     | Mengapa algoritma sorting O(n²)     |      ±22%       |
+| Adinda Maria Viorina Patta | `2902863175` | Searching                   | Kompleksitas Searching dan Deletion |      ±26%       |
 
 Soal 4 berlaku untuk semua: setiap orang merapikan dan memberi komentar pada bagiannya sendiri.
 
@@ -69,25 +69,14 @@ Tugas ini mengembangkan `PlaylistOOP.java` dari TK1. Class `Lagu` dan lagu conto
 
 Logika TK1 berikut bisa diadaptasi (di TK2 array dan `jumlahLagu` sudah menjadi atribut class, jadi tidak perlu dikirim sebagai parameter):
 
-| Bagian TK2 | Referensi di `PlaylistOOP.java` | Pengerja |
-| - | - | - |
-| Menu interaktif | `main` (loop, `switch`, validasi pilihan) | Deryl |
-| Traversal | `Admin.lihatDaftarLagu` | Deryl |
-| Insertion | `Admin.tambahLagu` dan `case 2` di `main` (input dan validasi durasi) | Ericedward |
-| Searching | `Member.lihatDetailLagu` | Adinda |
-| Deletion | Belum ada, dibuat baru | Ericedward |
-| Sorting | Belum ada, dibuat baru | Reva |
-
-## Tabel Kompleksitas
-
-| Operasi | Kompleksitas | Penjelasan | Diisi oleh |
-| - | - | - | - |
-| Traversal | | | Deryl |
-| Searching | `O(n)` | Searching memakai linear search di `cariLagu()` : perulangan `for` menelusuri array dari indeks 0 sampai `jumlahLagu - 1` dan membandingkan judul tiap lagu dengan judul yang dicari (`equalsIgnoreCase`), lalu berhenti (`break`) begitu ketemu. Satu perbandingan bernilai O(1). Best case O(1) jika lagu ada di index pertama. Worst case O(n) jika lagu ada di index terakhir atau tidak ditemukan. Big O, kompleksitasnya O(n). | Adinda |
-| Insertion | `O(1)` | Lagu baru langsung ditambahkan ke indeks akhir yang kosong (`playlist[jumlahLagu]`) tanpa menggeser elemen lain, sehingga waktu eksekusinya konstan dan tidak bergantung pada jumlah lagu. | Ericedward |
-| Deletion | `O(n)` | Deletion di `hapusLagu()` terdiri dari dua tahap. Pertama, mencari lagu berdasarkan judul dengan linear search, paling banyak n perbandingan, yaitu O(n). Kedua, menggeser semua elemen setelah lagu yang dihapus satu posisi ke kiri agar array tetap rapat, paling banyak n - 1 pergeseran, yaitu O(n). Total O(n) + O(n) = O(2n), dan konstanta 2 dihilangkan sehingga menjadi O(n). Worst case terjadi saat menghapus lagu di indeks 0 karena semua elemen sesudahnya harus digeser. Berbeda dengan Insertion di akhir array yang O(1), Deletion lebih mahal karena harus menggeser elemen. | Adinda |
-
-**Sorting O(n²)** (diisi Reva):
+| Bagian TK2      | Referensi di `PlaylistOOP.java`                                       | Pengerja   |
+| --------------- | --------------------------------------------------------------------- | ---------- |
+| Menu interaktif | `main` (loop, `switch`, validasi pilihan)                             | Deryl      |
+| Traversal       | `Admin.lihatDaftarLagu`                                               | Deryl      |
+| Insertion       | `Admin.tambahLagu` dan `case 2` di `main` (input dan validasi durasi) | Ericedward |
+| Searching       | `Member.lihatDetailLagu`                                              | Adinda     |
+| Deletion        | Belum ada, dibuat baru                                                | Ericedward |
+| Sorting         | Belum ada, dibuat baru                                                | Reva       |
 
 ## Catatan
 

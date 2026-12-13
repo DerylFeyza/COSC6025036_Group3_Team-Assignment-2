@@ -83,9 +83,9 @@ Logika TK1 berikut bisa diadaptasi (di TK2 array dan `jumlahLagu` sudah menjadi 
 | Operasi | Kompleksitas | Penjelasan | Diisi oleh |
 | - | - | - | - |
 | Traversal | | | Deryl |
-| Searching | | | Adinda |
+| Searching | `O(n)` | Searching memakai linear search di `cariLagu()` : perulangan `for` menelusuri array dari indeks 0 sampai `jumlahLagu - 1` dan membandingkan judul tiap lagu dengan judul yang dicari (`equalsIgnoreCase`), lalu berhenti (`break`) begitu ketemu. Satu perbandingan bernilai O(1). Best case O(1) jika lagu ada di index pertama. Worst case O(n) jika lagu ada di index terakhir atau tidak ditemukan. Big O, kompleksitasnya O(n). | Adinda |
 | Insertion | `O(1)` | Lagu baru langsung ditambahkan ke indeks akhir yang kosong (`playlist[jumlahLagu]`) tanpa menggeser elemen lain, sehingga waktu eksekusinya konstan dan tidak bergantung pada jumlah lagu. | Ericedward |
-| Deletion | | | Adinda |
+| Deletion | `O(n)` | Deletion di `hapusLagu()` terdiri dari dua tahap. Pertama, mencari lagu berdasarkan judul dengan linear search, paling banyak n perbandingan, yaitu O(n). Kedua, menggeser semua elemen setelah lagu yang dihapus satu posisi ke kiri agar array tetap rapat, paling banyak n - 1 pergeseran, yaitu O(n). Total O(n) + O(n) = O(2n), dan konstanta 2 dihilangkan sehingga menjadi O(n). Worst case terjadi saat menghapus lagu di indeks 0 karena semua elemen sesudahnya harus digeser. Berbeda dengan Insertion di akhir array yang O(1), Deletion lebih mahal karena harus menggeser elemen. | Adinda |
 
 **Sorting O(n²)** (diisi Reva):
 

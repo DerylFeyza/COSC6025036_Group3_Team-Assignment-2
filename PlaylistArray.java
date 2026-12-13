@@ -207,7 +207,36 @@ public class PlaylistArray {
 
     // TODO (Reva): Sorting berdasarkan durasi (ascending)
     public void urutkanLaguBerdasarkanDurasi() {
+
+    // Mengecek apakah playlist kosong
+    if (jumlahLagu == 0) {
+        System.out.println("Playlist masih kosong.");
+        return;
     }
+
+    // Menampilkan daftar lagu sebelum diurutkan
+    System.out.println("\n=== DAFTAR LAGU SEBELUM DIURUTKAN ===");
+    tampilkanSemuaLagu();
+
+    // Proses pengurutan menggunakan Bubble Sort
+    for (int i = 0; i < jumlahLagu - 1; i++) {
+        for (int j = 0; j < jumlahLagu - i - 1; j++) {
+
+            if (playlist[j].getDurasi() >
+                playlist[j + 1].getDurasi()) {
+
+                // Menukar posisi lagu
+                Lagu sementara = playlist[j];
+                playlist[j] = playlist[j + 1];
+                playlist[j + 1] = sementara;
+            }
+        }
+    }
+
+    // Menampilkan daftar lagu setelah diurutkan
+    System.out.println("\n=== DAFTAR LAGU SETELAH DIURUTKAN ===");
+    tampilkanSemuaLagu();
+}
 
     // Perulangan do while yang terus berulang selama user tidak memilih opsi keluar dan switch case untuk pemilihanmenu yang interaktif
     public static void main(String[] args) {

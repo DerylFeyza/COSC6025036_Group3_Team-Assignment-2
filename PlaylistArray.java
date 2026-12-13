@@ -206,7 +206,7 @@ public class PlaylistArray {
     }
 
     // TODO (Reva): Sorting berdasarkan durasi (ascending)
-   public void urutkanLaguBerdasarkanDurasi() {
+    public void urutkanLaguBerdasarkanDurasi() {
 
     // Mengecek apakah playlist kosong
     if (jumlahLagu == 0) {
@@ -237,6 +237,7 @@ public class PlaylistArray {
     System.out.println("\n=== DAFTAR LAGU SETELAH DIURUTKAN ===");
     tampilkanSemuaLagu();
 }
+
     // Perulangan do while yang terus berulang selama user tidak memilih opsi keluar dan switch case untuk pemilihanmenu yang interaktif
     public static void main(String[] args) {
         PlaylistArray app = new PlaylistArray();

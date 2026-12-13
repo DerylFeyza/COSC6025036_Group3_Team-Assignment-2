@@ -173,7 +173,36 @@ public class PlaylistArray {
     }
 
     // TODO (Adinda): Searching (linear search)
+    // Method untuk mencari lagu berdasar judul dengan linear search
     public void cariLagu() {
+        if(jumlahLagu == 0){
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
+
+        System.out.print("Masukkan judul lagu yang dicari: ");
+        String judulCari = input.nextLine().trim();
+
+        //Linear search
+        int indeksDitemukan = -1;
+        for(int i = 0; i < jumlahLagu; i++){
+            //equalsIgnoreCase digunakan agar pencarian tidak sensitif terhadap huruf kapital
+            if(playlist[i].getJudul().equalsIgnoreCase(judulCari)){
+                indeksDitemukan = i;
+                break;
+            }
+        }
+
+        //Jika masih -1, berarti semua elemen sudah dicek dan tidak ada yang cocok
+        if(indeksDitemukan == -1){
+            System.out.println("Lagu dengan judul \"" + judulCari + "\" tidak ditemukan.");
+        }
+        else{
+            System.out.println("Lagu ditemukan pada urutan ke-" + (indeksDitemukan + 1) + ":");
+            System.out.print((indeksDitemukan + 1) + ". ");
+            playlist[indeksDitemukan].tampilkanInfo();
+        }
+
     }
 
     // TODO (Reva): Sorting berdasarkan durasi (ascending)
